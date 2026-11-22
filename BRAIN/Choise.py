@@ -61,7 +61,7 @@ def choise(question):
     result = ollamaSend.send(prompt1, max_tokens=500).strip()
 
     # INTERNET
-    if result == "1":
+    if '1' in result:
 
         data = Internet.search(question)
 
@@ -91,7 +91,7 @@ def choise(question):
         return answer
 
     # MEMORY
-    elif result == "2":
+    elif '2' in result:
         return "Memory system is not implemented yet."
 
     else:
