@@ -68,7 +68,7 @@ try:
 
     while motherVariable:
 
-        print("\nHelen sleeping. Waiting for X1...")
+        # print("\nHelen sleeping. Waiting for X1...")
 
         kernel32.WaitForSingleObject(start_event, 0xFFFFFFFF)
 
