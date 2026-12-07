@@ -24,7 +24,6 @@ def search(question):
     try:
         results = DDGS().text(
             query=question,
-            backend="Yahoo",
             max_results=10
         )
 
@@ -73,7 +72,6 @@ def search(question):
 
     for result in rankedResults:
 
-        print("RANK SCORE:", result["score"])
 
         if result["score"] >= 0.8:
             finalResults.append(
