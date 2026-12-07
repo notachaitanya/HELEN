@@ -2,17 +2,17 @@
 import pyaudio
 import wave
 import whisper
-import numpy as np
-import time
+import ctypes
 
 model = whisper.load_model("base")
 
-SILENCE_DURATION = 1.2
-SILENCE_THRESHOLD = 500
 CHUNK = 3200
 
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
-def listen():
+
+def listen(stop_event):
+
     audio = pyaudio.PyAudio()
 
     stream = audio.open(
@@ -24,12 +24,13 @@ def listen():
     )
 
     frames = []
-    silence_start = None
 
     print("Recording...")
 
     try:
-        while True:
+
+        while kernel32.WaitForSingleObject(stop_event, 0) != 0:
+
             data = stream.read(
                 CHUNK,
                 exception_on_overflow=False
@@ -37,37 +38,25 @@ def listen():
 
             frames.append(data)
 
-            audio_array = np.frombuffer(
-                data,
-                dtype=np.int16
-            )
+        print("Shortcut released. Processing audio...")
 
-            volume = np.sqrt(
-                np.mean(audio_array.astype(np.float32) ** 2)
-            )
-
-            if volume < SILENCE_THRESHOLD:
-
-                if silence_start is None:
-                    silence_start = time.time()
-
-                elif time.time() - silence_start >= SILENCE_DURATION:
-                    break
-
-            else:
-                silence_start = None
-
-        print("Processing audio...")
+        if not frames:
+            return ""
 
         with wave.open("voice.wav", "wb") as file:
+
             file.setnchannels(1)
+
             file.setsampwidth(
                 audio.get_sample_size(pyaudio.paInt16)
             )
+
             file.setframerate(16000)
+
             file.writeframes(b"".join(frames))
 
     finally:
+
         if stream.is_active():
             stream.stop_stream()
 
@@ -81,5 +70,3 @@ def listen():
     )
 
     return result["text"].strip()
-
-
