@@ -5,7 +5,6 @@ from BRAIN.internet import Internet
 
 def choise(question):
 
-
     prompt1 = f"""
     You are Helen, the user's personal AI assistant.
     You are intelligent, friendly, honest, conversational and slightly witty.
