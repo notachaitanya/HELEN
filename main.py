@@ -2,7 +2,8 @@ import ctypes
 import time
 from SOUND import listen
 from SOUND import speak
-from BRAIN import Choise
+from BRAIN import Choise 
+from BRAIN.ollama import ollamaSend
 
 
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -97,6 +98,8 @@ try:
         print("SENDING QUERY TO CHOICE...")
 
         answer = Choise.choise(query)
+# query="users ask was : helen i tell em about our last project and where we left it off ,which tool should you call? memory,internet,spotify"
+# answer = ollamaSend.send(query)
 
         print("CHOICE RETURNED:", repr(answer))
 
